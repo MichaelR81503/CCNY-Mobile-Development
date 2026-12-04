@@ -42,6 +42,8 @@ public class AdsManagerScript : MonoBehaviour
         LoadInterstitial();
 
         ShowInterstitial();
+        Time.timeScale = 0f;
+        AudioListener.pause;
     }
 
     public void LoadInterstitial()
