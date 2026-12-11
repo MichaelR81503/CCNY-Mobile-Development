@@ -42,9 +42,24 @@ public class AdsManagerScript : MonoBehaviour
         LoadInterstitial();
 
         ShowInterstitial();
-        Time.timeScale = 0f;
-        AudioListener.pause;
     }
+
+    private void OnAdOpened(LevelPlayAdInfo adInfo)
+    {
+        PauseGame(true);
+    }
+
+    private void OnAdClosed(LevelPlayAdInfo adInfo)
+    {
+        PauseGame(false);
+    }
+
+    private void PauseGame(bool isPaused)
+    {
+        Time.timeScale = isPaused ? 0f : 1f;
+        AudioListener.pause = isPaused;
+    }
+
 
     public void LoadInterstitial()
     {
